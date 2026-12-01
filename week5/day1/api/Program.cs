@@ -5,7 +5,21 @@ var app = builder.Build();
 var connStr = builder.Configuration.GetConnectionString("Default");
 
 app.MapGet("/", () => "Ganesan's Learning API is running!");
-
+app.MapGet("/health", async () =>
+{
+    try
+    {
+        await using var conn = new NpgsqlConnection(connStr);
+        await conn.OpenAsync();
+        await using var cmd = new NpgsqlCommand("SELECT 1", conn);
+        await cmd.ExecuteScalarAsync();
+        return Results.Ok("Healthy");
+    }
+    catch
+    {
+        return Results.StatusCode(503);
+    }
+});
 app.MapGet("/learning", async () =>
 {
     await using var conn = new NpgsqlConnection(connStr);
