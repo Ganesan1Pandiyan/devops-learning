@@ -7,7 +7,7 @@ COPY . .
 RUN dotnet publish -c Release -o /app
 
 # Stage 2: run (சிறிய runtime image மட்டும்)
-FROM mcr.microsoft.com/dotnet/aspnet:10.0
+FROM mcr.microsoft.com/dotnet/aspnet:10.0-alpine
 WORKDIR /app
 COPY --from=build /app .
 EXPOSE 8080
